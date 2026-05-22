@@ -1,0 +1,1072 @@
+bash
+
+cat > /home/claude/cuet-english-2026.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CUET 2026 | English Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* =========================================================
+   CSS VARIABLES & RESET
+   ========================================================= */
+:root{
+  --ivory:#f8f5f0;
+  --ivory-dark:#ede9e2;
+  --ivory-darker:#ddd8cf;
+  --ink:#1c1814;
+  --ink-mid:#3a342e;
+  --ink-light:#6a5f56;
+  --ink-xlight:#a0948a;
+  --teal:#3d7a7a;
+  --teal-light:#6aa5a5;
+  --teal-pale:#d4eaea;
+  --plum:#7a3d6e;
+  --plum-pale:#edd4e8;
+  --amber:#c47f17;
+  --amber-pale:#f5e8cb;
+  --sage:#5c7a5f;
+  --sage-pale:#d6e8d7;
+  --rose:#b03050;
+  --rose-pale:#f5dde5;
+  --slate:#3d5c7a;
+  --slate-pale:#d4e2f0;
+  --shadow-sm:0 1px 4px rgba(28,24,20,0.08);
+  --shadow-md:0 4px 16px rgba(28,24,20,0.12);
+  --shadow-lg:0 12px 40px rgba(28,24,20,0.16);
+  --radius:12px;
+  --radius-lg:20px;
+  --t:0.22s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh;line-height:1.6;font-size:15px}
+button{cursor:pointer;font-family:inherit;border:none}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+.screen{display:none}
+.screen.active{display:block}
+
+/* =========================================================
+   LANDING
+   ========================================================= */
+#landing{min-height:100vh;background:var(--ivory);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+#landing.active{display:flex}
+#landing::before{content:'';position:fixed;top:-60px;right:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(61,122,122,0.13) 0%,transparent 70%);border-radius:50%}
+#landing::after{content:'';position:fixed;bottom:-80px;left:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(122,61,110,0.10) 0%,transparent 70%);border-radius:50%}
+.landing-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:48px 52px;max-width:700px;width:100%;position:relative;z-index:1;animation:fadeUp 0.6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.exam-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-pale);color:var(--teal);border:1px solid rgba(61,122,122,0.3);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px}
+.exam-badge::before{content:'✦';font-size:10px}
+.landing-title{font-family:'Lora',serif;font-size:clamp(26px,4vw,38px);font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:8px}
+.landing-subtitle{color:var(--ink-light);font-size:15px;margin-bottom:28px;font-style:italic}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.stat-box{background:var(--ivory);border-radius:var(--radius);padding:14px 12px;text-align:center;border:1px solid var(--ivory-darker)}
+.stat-value{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--ink);display:block}
+.stat-label{font-size:11px;color:var(--ink-xlight);text-transform:uppercase;letter-spacing:0.06em;font-weight:500;margin-top:2px}
+.instructions-box{background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px;margin-bottom:28px}
+.instructions-box h3{font-size:13px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.instructions-box ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.instructions-box li{font-size:13px;color:var(--ink-mid);padding-left:18px;position:relative}
+.instructions-box li::before{content:'→';position:absolute;left:0;color:var(--teal);font-weight:600}
+.syllabus-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.syllabus-pill{font-size:11px;font-weight:500;background:var(--ivory-dark);color:var(--ink-light);border-radius:100px;padding:4px 12px}
+.marking-scheme{display:flex;gap:10px;margin-bottom:28px}
+.mark-pill{flex:1;border-radius:var(--radius);padding:10px 8px;text-align:center;font-size:13px;font-weight:500}
+.mark-pill.correct{background:var(--sage-pale);color:var(--sage)}
+.mark-pill.wrong{background:var(--rose-pale);color:var(--rose)}
+.mark-pill.skip{background:var(--ivory-dark);color:var(--ink-light)}
+.mark-pill strong{display:block;font-size:18px;font-weight:700}
+.btn-start{width:100%;padding:16px;background:var(--ink);color:var(--ivory);border-radius:var(--radius);font-size:15px;font-weight:600;letter-spacing:0.04em;transition:var(--t);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-start:hover{background:var(--ink-mid);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+
+/* =========================================================
+   QUIZ LAYOUT
+   ========================================================= */
+#quiz{display:none}
+#quiz.active{display:grid;grid-template-columns:1fr 260px;grid-template-rows:auto 1fr auto;min-height:100vh}
+.quiz-header{grid-column:1/-1;background:#fff;border-bottom:1px solid var(--ivory-darker);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.quiz-brand{font-family:'Lora',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.quiz-brand span{color:var(--teal)}
+.header-center{display:flex;flex-direction:column;align-items:center;gap:4px}
+.progress-bar-wrap{width:220px;height:6px;background:var(--ivory-darker);border-radius:100px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:100px;transition:width 0.4s ease}
+.progress-text{font-size:11px;color:var(--ink-xlight);font-weight:500}
+.timer-display{display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--ivory-darker);border-radius:100px;padding:8px 16px;font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:var(--ink);transition:all 0.3s ease}
+.timer-display.warning{background:var(--amber-pale);border-color:var(--amber);color:var(--amber)}
+.timer-display.danger{background:var(--rose-pale);border-color:var(--rose);color:var(--rose);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+.timer-icon{width:16px;height:16px}
+.question-area{grid-column:1;padding:32px 36px;overflow-y:auto;max-height:calc(100vh - 64px - 80px)}
+.q-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.q-number{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.10em;color:var(--ink-xlight)}
+.q-topic-tag{font-size:11px;font-weight:500;background:var(--ivory-dark);color:var(--ink-light);border-radius:100px;padding:3px 12px;letter-spacing:0.04em}
+.q-type-tag{font-size:11px;font-weight:600;border-radius:100px;padding:3px 12px;letter-spacing:0.04em}
+.q-type-tag.rc{background:var(--teal-pale);color:var(--teal)}
+.q-type-tag.vocab{background:var(--plum-pale);color:var(--plum)}
+.q-type-tag.grammar{background:var(--amber-pale);color:var(--amber)}
+.q-type-tag.parajumble{background:var(--slate-pale);color:var(--slate)}
+.q-type-tag.verbal{background:var(--sage-pale);color:var(--sage)}
+.passage-box{background:var(--ivory);border:1px solid var(--ivory-darker);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px;font-size:14px;line-height:1.85;color:var(--ink-mid);font-family:'Lora',serif;font-style:italic}
+.passage-box strong{font-style:normal;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:8px}
+.q-text{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:24px;font-weight:400}
+.q-text em{font-style:italic;color:var(--ink-mid)}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-btn{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:#fff;border:2px solid var(--ivory-darker);border-radius:var(--radius);text-align:left;font-size:14px;color:var(--ink);line-height:1.55;transition:var(--t);width:100%;cursor:pointer}
+.option-btn:hover{border-color:var(--teal-light);background:var(--teal-pale)}
+.option-btn.selected{border-color:var(--teal);background:var(--teal-pale)}
+.option-letter{min-width:26px;height:26px;border-radius:50%;background:var(--ivory-dark);color:var(--ink-mid);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;transition:var(--t)}
+.option-btn.selected .option-letter{background:var(--teal);color:#fff}
+.quiz-nav-bar{grid-column:1;background:#fff;border-top:1px solid var(--ivory-darker);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:0;z-index:100;box-shadow:0 -2px 12px rgba(28,24,20,0.06)}
+.nav-btn{padding:10px 22px;border-radius:var(--radius);font-size:13px;font-weight:600;transition:var(--t);display:flex;align-items:center;gap:8px}
+.nav-btn.prev{background:var(--ivory-dark);color:var(--ink-mid)}
+.nav-btn.prev:hover{background:var(--ivory-darker)}
+.nav-btn.next{background:var(--ink);color:#fff}
+.nav-btn.next:hover{background:var(--ink-mid)}
+.nav-btn.submit-btn{background:var(--rose);color:#fff}
+.nav-btn.submit-btn:hover{opacity:0.88}
+.skip-btn{font-size:13px;font-weight:500;color:var(--ink-xlight);background:none;text-decoration:underline;padding:10px 4px;transition:color 0.2s}
+.skip-btn:hover{color:var(--ink-light)}
+.sidebar{grid-column:2;grid-row:2/4;background:#fff;border-left:1px solid var(--ivory-darker);padding:20px 16px;overflow-y:auto;max-height:calc(100vh - 64px);position:sticky;top:64px}
+.sidebar-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-xlight);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--ivory-darker)}
+.palette-legend{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-light)}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-dot.answered{background:var(--teal)}
+.legend-dot.current{background:var(--amber)}
+.legend-dot.unanswered{background:var(--ivory-darker);border:1px solid var(--ink-xlight)}
+.q-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.palette-btn{aspect-ratio:1;border-radius:8px;font-size:12px;font-weight:600;background:var(--ivory-dark);color:var(--ink-mid);border:1.5px solid transparent;transition:var(--t);font-family:'DM Mono',monospace}
+.palette-btn:hover{border-color:var(--teal)}
+.palette-btn.answered{background:var(--teal);color:#fff}
+.palette-btn.current{background:var(--amber);color:#fff;border-color:var(--amber)}
+.sidebar-stats{margin-top:20px;padding-top:16px;border-top:1px solid var(--ivory-darker);display:flex;flex-direction:column;gap:8px}
+.sidebar-stat{display:flex;justify-content:space-between;font-size:12px}
+.sidebar-stat .label{color:var(--ink-light)}
+.sidebar-stat .val{font-weight:600;color:var(--ink)}
+
+/* =========================================================
+   RESULT
+   ========================================================= */
+#result{display:none;min-height:100vh;background:var(--ivory)}
+#result.active{display:block}
+.result-header{background:var(--ink);color:var(--ivory);padding:40px 32px 32px;text-align:center}
+.result-header h1{font-family:'Lora',serif;font-size:clamp(24px,3.5vw,36px);font-weight:700;margin-bottom:6px}
+.result-header p{color:var(--ink-xlight);font-size:14px}
+.result-body{max-width:960px;margin:0 auto;padding:36px 24px}
+.score-hero{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:36px;margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.score-circle-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.score-circle{position:relative;width:160px;height:160px}
+.score-circle svg{transform:rotate(-90deg);width:160px;height:160px}
+.score-circle-bg{fill:none;stroke:var(--ivory-darker);stroke-width:10}
+.score-circle-fill{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.score-circle-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-pct{font-family:'Lora',serif;font-size:32px;font-weight:700;color:var(--ink);line-height:1}
+.score-pct-label{font-size:11px;color:var(--ink-xlight);text-transform:uppercase;letter-spacing:0.08em}
+.performance-msg{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--ink);text-align:center}
+.performance-sub{font-size:13px;color:var(--ink-light);text-align:center}
+.score-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score-stat{background:var(--ivory);border-radius:var(--radius);padding:16px;text-align:center}
+.score-stat .val{font-family:'Lora',serif;font-size:26px;font-weight:700;display:block;margin-bottom:2px}
+.score-stat .lbl{font-size:11px;color:var(--ink-xlight);text-transform:uppercase;letter-spacing:0.06em}
+.score-stat.correct .val{color:var(--sage)}
+.score-stat.wrong .val{color:var(--rose)}
+.score-stat.skip .val{color:var(--amber)}
+.section-title{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--ivory-darker)}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+.topic-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px}
+.topic-card-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.topic-bar-wrap{height:6px;background:var(--ivory-darker);border-radius:100px;overflow:hidden;margin-bottom:6px}
+.topic-bar-fill{height:100%;border-radius:100px;transition:width 1s ease 0.3s}
+.topic-card-meta{font-size:11px;color:var(--ink-xlight);display:flex;justify-content:space-between}
+.extra-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+.extra-stat-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;text-align:center}
+.extra-stat-card .icon{font-size:24px;margin-bottom:6px}
+.extra-stat-card .val{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--ink)}
+.extra-stat-card .lbl{font-size:11px;color:var(--ink-xlight);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px}
+.review-section{margin-bottom:40px}
+.review-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);border-left:4px solid var(--rose);padding:20px 24px;margin-bottom:16px}
+.review-card.skipped{border-left-color:var(--amber)}
+.review-q-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.review-q-num{font-size:12px;font-weight:700;color:var(--ink-xlight);text-transform:uppercase;letter-spacing:0.08em}
+.review-passage{background:var(--ivory);border-radius:8px;padding:14px 16px;margin-bottom:12px;font-size:13px;line-height:1.75;color:var(--ink-mid);font-family:'Lora',serif;font-style:italic;border:1px solid var(--ivory-darker)}
+.review-q-text{font-size:14px;line-height:1.65;color:var(--ink);margin-bottom:14px}
+.review-answers{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.review-ans{display:flex;align-items:flex-start;gap:10px;font-size:13px;padding:10px 14px;border-radius:8px;line-height:1.55}
+.review-ans.user-wrong{background:var(--rose-pale);color:var(--rose)}
+.review-ans.correct-ans{background:var(--sage-pale);color:var(--sage)}
+.review-ans.user-skipped{background:var(--amber-pale);color:var(--amber)}
+.review-ans-label{font-weight:700;flex-shrink:0;font-size:12px}
+.review-explanation{background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:var(--ink-mid);line-height:1.65;margin-bottom:10px}
+.review-explanation strong{color:var(--teal);font-weight:600}
+.concept-note{background:var(--amber-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--ink-mid);border:1px solid rgba(196,127,23,0.3)}
+.concept-note strong{color:var(--amber)}
+.result-actions{display:flex;gap:12px;justify-content:center;padding:32px 0;flex-wrap:wrap}
+.result-btn{padding:13px 28px;border-radius:var(--radius);font-size:14px;font-weight:600;transition:var(--t);display:flex;align-items:center;gap:8px}
+.result-btn.primary{background:var(--ink);color:#fff}
+.result-btn.primary:hover{background:var(--ink-mid);transform:translateY(-2px)}
+.result-btn.secondary{background:var(--ivory-darker);color:var(--ink)}
+.result-btn.secondary:hover{background:var(--ivory-dark)}
+.modal-overlay{position:fixed;inset:0;background:rgba(28,24,20,0.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity 0.3s ease;padding:24px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:var(--radius-lg);padding:36px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);transform:scale(0.94);transition:transform 0.3s ease}
+.modal-overlay.open .modal-box{transform:scale(1)}
+.modal-title{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.modal-text{font-size:14px;color:var(--ink-light);line-height:1.6;margin-bottom:20px}
+.modal-stats{display:flex;gap:10px;margin-bottom:24px}
+.modal-stat{flex:1;text-align:center;padding:12px 8px;border-radius:8px;font-size:12px}
+.modal-stat.a{background:var(--teal-pale);color:var(--teal)}
+.modal-stat.b{background:var(--ivory-dark);color:var(--ink-light)}
+.modal-stat strong{display:block;font-size:20px;font-weight:700}
+.modal-btns{display:flex;gap:10px}
+.modal-btn{flex:1;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;transition:var(--t)}
+.modal-btn.cancel{background:var(--ivory-dark);color:var(--ink)}
+.modal-btn.cancel:hover{background:var(--ivory-darker)}
+.modal-btn.confirm{background:var(--rose);color:#fff}
+.modal-btn.confirm:hover{opacity:0.88}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media(max-width:768px){
+  #quiz.active{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .sidebar{display:none}
+  .question-area{padding:20px 16px;max-height:unset}
+  .quiz-nav-bar{grid-column:1;padding:12px 16px}
+  .score-hero{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr}
+  .extra-stats{grid-template-columns:1fr 1fr}
+  .header-center{display:none}
+  .landing-card{padding:32px 24px}
+}
+@media(max-width:480px){
+  .extra-stats{grid-template-columns:1fr}
+  .result-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== LANDING =================== -->
+<section id="landing" class="screen active">
+  <div class="landing-card">
+    <div class="exam-badge">CUET UG 2026 Prep</div>
+    <h1 class="landing-title">English Language<br/>Mock Test</h1>
+    <p class="landing-subtitle">Class 12 · NTA Pattern · Full Syllabus Coverage · Exam-Grade Difficulty</p>
+    <div class="stats-grid">
+      <div class="stat-box"><span class="stat-value">50</span><span class="stat-label">Questions</span></div>
+      <div class="stat-box"><span class="stat-value">60</span><span class="stat-label">Minutes</span></div>
+      <div class="stat-box"><span class="stat-value">250</span><span class="stat-label">Max Marks</span></div>
+    </div>
+    <div class="syllabus-pills">
+      <span class="syllabus-pill">Reading Comprehension</span>
+      <span class="syllabus-pill">Vocabulary</span>
+      <span class="syllabus-pill">Grammar</span>
+      <span class="syllabus-pill">Parajumbles</span>
+      <span class="syllabus-pill">Verbal Ability</span>
+      <span class="syllabus-pill">Idioms &amp; Phrases</span>
+    </div>
+    <div class="instructions-box">
+      <h3>Instructions</h3>
+      <ul>
+        <li>All 50 questions are compulsory. Attempt carefully.</li>
+        <li>Passages are provided within the question where applicable.</li>
+        <li>Only one option is correct for each question.</li>
+        <li>Timer will auto-submit when 60 minutes are over.</li>
+        <li>Navigate using the question palette on the right.</li>
+        <li>Your progress is auto-saved in the browser.</li>
+      </ul>
+    </div>
+    <div class="marking-scheme">
+      <div class="mark-pill correct"><strong>+5</strong>Correct</div>
+      <div class="mark-pill wrong"><strong>−1</strong>Wrong</div>
+      <div class="mark-pill skip"><strong>0</strong>Unattempted</div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">
+      <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Begin Mock Test
+    </button>
+  </div>
+</section>
+
+<!-- =================== QUIZ =================== -->
+<section id="quiz" class="screen">
+  <header class="quiz-header">
+    <div class="quiz-brand">English <span>CUET</span></div>
+    <div class="header-center">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:2%"></div></div>
+      <div class="progress-text" id="progressText">Question 1 of 50</div>
+    </div>
+    <div class="timer-display" id="timerDisplay">
+      <svg class="timer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="timerText">60:00</span>
+    </div>
+  </header>
+  <main class="question-area" id="questionArea"></main>
+  <footer class="quiz-nav-bar">
+    <button class="nav-btn prev" onclick="goTo(currentQ-1)">← Previous</button>
+    <button class="skip-btn" onclick="skipQ()">Skip</button>
+    <button class="nav-btn next" id="nextBtn" onclick="goTo(currentQ+1)">Next →</button>
+    <button class="nav-btn submit-btn" onclick="openModal()">Submit Test</button>
+  </footer>
+  <aside class="sidebar">
+    <div class="sidebar-title">Question Navigator</div>
+    <div class="palette-legend">
+      <div class="legend-item"><div class="legend-dot current"></div>Current</div>
+      <div class="legend-item"><div class="legend-dot answered"></div>Answered</div>
+      <div class="legend-item"><div class="legend-dot unanswered"></div>Not yet</div>
+    </div>
+    <div class="q-palette" id="palette"></div>
+    <div class="sidebar-stats">
+      <div class="sidebar-stat"><span class="label">Answered</span><span class="val" id="sideAnswered">0</span></div>
+      <div class="sidebar-stat"><span class="label">Unanswered</span><span class="val" id="sideUnanswered">50</span></div>
+      <div class="sidebar-stat"><span class="label">Time Left</span><span class="val" id="sideTime">60:00</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- =================== RESULT =================== -->
+<section id="result" class="screen">
+  <div class="result-header">
+    <h1>Test Completed!</h1>
+    <p>CUET 2026 English Mock Test · Full Analysis Report</p>
+  </div>
+  <div class="result-body" id="resultBody"></div>
+</section>
+
+<!-- =================== MODAL =================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title">Submit Your Test?</div>
+    <p class="modal-text">Once submitted, you cannot change your answers. Review your progress below.</p>
+    <div class="modal-stats">
+      <div class="modal-stat a"><strong id="modalAnswered">0</strong>Answered</div>
+      <div class="modal-stat b"><strong id="modalUnanswered">50</strong>Unanswered</div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Continue Test</button>
+      <button class="modal-btn confirm" onclick="submitTest()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANK — 50 NTA-Style CUET English Questions
+   Coverage: RC (Factual/Narrative/Literary/Poem) ×3 passages,
+   Vocabulary (Synonyms, Antonyms, Idioms, OWS, Spelling),
+   Grammar (Error Detection, Tense, Voice, Narration, Fill-in),
+   Parajumbles, Verbal Ability (Sentence Completion, Analogy, Fillers)
+   ========================================================= */
+
+/* Shared passage objects — referenced by ID in questions */
+const PASSAGES={
+  p1:{
+    label:"Passage 1 (Factual)",
+    text:`The Arctic, once considered a remote and impenetrable wilderness, is now at the epicentre of a global crisis driven by climate change. Average temperatures in the region are rising at nearly four times the global rate, a phenomenon known as 'Arctic amplification.' This accelerated warming is causing the sea ice to retreat at an alarming pace; the Arctic Ocean could be ice-free in summer as early as the 2030s, according to some projections. The consequences extend far beyond the polar region. The Arctic acts as a planetary refrigerator, and its melting ice releases methane, a greenhouse gas far more potent than carbon dioxide in the short term, from the thawing permafrost. Meanwhile, the loss of reflective white ice exposes the darker ocean surface, which absorbs more solar energy, further accelerating warming in a vicious feedback loop. For indigenous communities who have lived in the Arctic for millennia, these changes are not abstract statistics — they represent the erosion of their cultures, livelihoods, and ancestral lands.`
+  },
+  p2:{
+    label:"Passage 2 (Literary / Narrative)",
+    text:`My grandmother, I used to think, was the last truly unhurried person in the world. In an era of instant messaging and perpetual connectivity, she moved through her days with the serene deliberateness of a river finding its own course. She did not so much live her life as inhabit it — every gesture, every word chosen with the kind of care we reserve only for things we know are irreplaceable. She would spend the better part of a morning simply watching the light change on the courtyard wall, and she would call this, without any irony, productive. It was she who taught me that attention is the rarest and purest form of generosity — that to truly notice something, to be fully present with it, is an act of love. I understood this only years after she had gone, when I found myself perpetually distracted, perpetually elsewhere, perpetually scrolling through a world that offered everything except the one thing she had given me so freely: her complete and undivided presence.`
+  },
+  p3:{
+    label:"Passage 3 (Poem Extract)",
+    text:`Do not go gentle into that good night,\nOld age should burn and rave at close of day;\nRage, rage against the dying of the light.\n\nThough wise men at their end know dark is right,\nBecause their words had forked no lightning they\nDo not go gentle into that good night.\n\nGrave men, near death, who see with blinding sight\nBlind eyes could blaze like meteors and be gay,\nRage, rage against the dying of the light.\n— Dylan Thomas`
+  }
+};
+
+const QUESTIONS=[
+  // ── READING COMPREHENSION — PASSAGE 1 (Factual) ──────────
+  {id:1,topic:"Reading Comprehension",type:"rc",passageId:"p1",
+   text:"According to the passage, what is 'Arctic amplification'?",
+   options:["The increase in Arctic biodiversity as a result of rising global temperatures","The phenomenon whereby the Arctic is warming at nearly four times the global average rate","The process through which methane is released from the Arctic Ocean's surface","A diplomatic term for the expanding geopolitical significance of the Arctic region"],
+   correct:1,
+   explanation:"The passage explicitly states: 'Average temperatures in the region are rising at nearly four times the global rate, a phenomenon known as Arctic amplification.' The answer is directly stated in the factual passage.",
+   concept:"RC Strategy: For factual passages, locate the specific term in the text and match the definition. Avoid paraphrases that distort the original meaning."},
+
+  {id:2,topic:"Reading Comprehension",type:"rc",passageId:"p1",
+   text:"Which of the following BEST describes the 'vicious feedback loop' mentioned in the passage?",
+   options:["Methane released from permafrost reacts with carbon dioxide, creating more potent greenhouse gases","Loss of sea ice exposes darker ocean water, which absorbs more heat, which causes further warming and more ice loss","Arctic communities burn fossil fuels, which release greenhouse gases, which melt ice, which displaces communities","The global community's slow response to Arctic warming causes more rapid policy changes, which in turn slow economic growth"],
+   correct:1,
+   explanation:"The passage explains: 'the loss of reflective white ice exposes the darker ocean surface, which absorbs more solar energy, further accelerating warming.' This is the feedback loop — ice melts → dark ocean exposed → more heat absorbed → more ice melts.",
+   concept:"Inference questions: Track the cause-effect chain described in the passage. The answer must be supported by textual evidence, not outside knowledge."},
+
+  {id:3,topic:"Reading Comprehension",type:"rc",passageId:"p1",
+   text:"The author's primary purpose in mentioning indigenous communities in the final sentence is to:",
+   options:["Criticise the scientific community for ignoring indigenous knowledge of the Arctic","Provide a human dimension to what might otherwise seem an abstract environmental problem","Argue that indigenous communities should be relocated away from the Arctic","Suggest that indigenous peoples are primarily responsible for preserving the Arctic ecosystem"],
+   correct:1,
+   explanation:"The final sentence shifts from scientific data to human impact: 'For indigenous communities... these changes are not abstract statistics — they represent the erosion of their cultures, livelihoods...' This humanises the issue. The author uses this to make the data emotionally resonant, not to argue relocation or assign blame.",
+   concept:"Author's purpose/tone questions: Look at how the author USES the information, not just what it says. 'Not abstract statistics' signals the shift from data to human reality."},
+
+  {id:4,topic:"Reading Comprehension",type:"rc",passageId:"p1",
+   text:"The word 'potent' as used in the phrase 'a greenhouse gas far more potent than carbon dioxide' most nearly means:",
+   options:["Dangerous","Powerful","Abundant","Widespread"],
+   correct:1,
+   explanation:"'Potent' means powerful or having a strong effect. In context, methane is described as having a stronger warming effect than CO₂ in the short term. 'Dangerous' is too narrow (potent refers to strength/effectiveness, not danger per se). 'Abundant' and 'widespread' are unrelated to the word's meaning here.",
+   concept:"Vocabulary-in-context: Don't just know the word's definition — check if the context supports it. 'Potent' = powerful/effective, not merely dangerous."},
+
+  // ── READING COMPREHENSION — PASSAGE 2 (Literary) ─────────
+  {id:5,topic:"Reading Comprehension",type:"rc",passageId:"p2",
+   text:"The narrator describes the grandmother as 'the last truly unhurried person in the world.' This characterisation primarily serves to:",
+   options:["Criticise modern society's fast-paced lifestyle by creating a contrast through the grandmother's character","Suggest that the grandmother was old-fashioned and unable to adapt to modern technology","Establish that the grandmother was lonely because she had no friends in the modern world","Imply that the narrator wishes to return to the grandmother's village home"],
+   correct:0,
+   explanation:"The opening characterisation sets up the central contrast of the passage: the grandmother's unhurried, present existence vs. the narrator's perpetual distraction in the digital age. Option A is correct — this contrast is the essay's core argument. The passage never implies loneliness, village life, or an inability to adapt (she simply chose not to hurry).",
+   concept:"Literary RC: Character introductions often serve thematic purposes. The grandmother = foil to the modern narrator. This is a classic literary device."},
+
+  {id:6,topic:"Reading Comprehension",type:"rc",passageId:"p2",
+   text:"What does the grandmother mean when she calls watching the light change on a wall 'productive'?",
+   options:["She was calculating the position of the sun to plan agricultural activities","She believed that deep, attentive observation was a form of valuable mental work","She had an undiagnosed visual condition that made light changes significant to her","She was being ironic, admitting that she was actually wasting time"],
+   correct:1,
+   explanation:"The passage says 'she would call this, without any irony, productive.' The author explicitly rules out irony (option D). The grandmother's philosophy, elaborated later, is that attention and presence are the highest forms of engagement. Watching light is 'productive' because it is an act of full attention — a form of love. Options A and C have no textual support.",
+   concept:"The phrase 'without any irony' is a crucial signal. Always use the author's cues to interpret character statements. CUET often tests whether you read carefully."},
+
+  {id:7,topic:"Reading Comprehension",type:"rc",passageId:"p2",
+   text:"The phrase 'perpetually elsewhere' in the final sentence refers to:",
+   options:["The narrator's frequent international travels after the grandmother's death","A state of mental distraction where the narrator is physically present but mentally absent","The narrator's inability to remember the grandmother's teachings","The narrator's desire to relocate to a quieter place like where the grandmother lived"],
+   correct:1,
+   explanation:"'Perpetually elsewhere' follows 'perpetually distracted' and precedes 'perpetually scrolling through a world' — all three describe the same state of mental non-presence. The narrator is physically present but mentally/attentionally absent, contrasting with the grandmother's complete presence. There is no mention of travel or relocation.",
+   concept:"Phrase interpretation in literary passages: Look at the surrounding context. Three parallel 'perpetually...' clauses all describe mental distraction, not physical movement."},
+
+  {id:8,topic:"Reading Comprehension",type:"rc",passageId:"p2",
+   text:"The overall tone of the passage can be described as:",
+   options:["Celebratory and nostalgic","Elegiac and reflective","Bitter and accusatory","Detached and analytical"],
+   correct:1,
+   explanation:"The passage mourns the grandmother's passing and reflects on the lesson the narrator learned too late — classic elegiac tone (lamenting a loss). It is also deeply reflective (the narrator examines their own failings). 'Celebratory' is too positive (grandmother is gone, narrator is distracted). 'Bitter' implies anger (the narrator is regretful, not bitter). 'Detached and analytical' is the opposite of the passage's intimate, personal voice.",
+   concept:"Tone questions: Elegiac = mournful + reflective. Key signals: 'only years after she had gone,' 'perpetually distracted.' The narrator mourns both the grandmother and their own failure."},
+
+  // ── READING COMPREHENSION — POEM (Dylan Thomas) ──────────
+  {id:9,topic:"Reading Comprehension",type:"rc",passageId:"p3",
+   text:"In Dylan Thomas's poem, 'that good night' is a metaphor for:",
+   options:["A peaceful sleep after a long day","Death","Old age and frailty","The end of a difficult era in history"],
+   correct:1,
+   explanation:"'That good night' is an extended metaphor for death. The poem urges old men (implicitly, his dying father) to resist death fiercely rather than accepting it passively. 'The dying of the light' similarly represents the end of life. The entire poem is an entreaty to fight against death.",
+   concept:"'Do Not Go Gentle Into That Good Night' (1951) — Dylan Thomas's villanelle to his dying father. 'Good night' = death. 'Rage against the dying of the light' = resist death passionately."},
+
+  {id:10,topic:"Reading Comprehension",type:"rc",passageId:"p3",
+   text:"The phrase 'Rage, rage against the dying of the light' is repeated as a refrain. This repetition primarily achieves which of the following effects?",
+   options:["It creates a sense of monotony to mirror the tedium of old age","It emphasises the urgency and intensity of the speaker's plea to resist death passionately","It suggests that the speaker is angry at the natural world for causing darkness","It indicates that the speaker is uncertain about whether death should be resisted"],
+   correct:1,
+   explanation:"In a villanelle, the refrain is central to meaning. Repetition here creates emotional intensity and emphasis — the speaker's urgent, almost desperate plea to not surrender to death. It mirrors the relentlessness of the speaker's feeling. The repetition does not create monotony (the tone is urgent) nor suggests uncertainty.",
+   concept:"Villanelle form: Two refrains alternate throughout. Thomas's repetition = insistence, urgency, incantation. The poem is emotional, not philosophical — it is a son begging a father to fight."},
+
+  {id:11,topic:"Reading Comprehension",type:"rc",passageId:"p3",
+   text:"In the third stanza, 'Grave men, near death, who see with blinding sight / Blind eyes could blaze like meteors' — the word 'Grave' is used as:",
+   options:["A noun referring to a burial site","An adjective meaning solemn/serious, with a simultaneous wordplay on 'grave' as a burial site","An adverb modifying 'blazing' to indicate the intensity of meteors","A synonym for 'aged' or 'elderly'"],
+   correct:1,
+   explanation:"Thomas's use of 'Grave men' is a deliberate pun: (1) solemn/serious men who are dying, and (2) men who are near the grave (death). This double meaning is characteristic of Thomas's dense, witty poetic style. CUET RC questions on poetry often test awareness of such wordplay. Option A is wrong (it's used as an adjective), option C is grammatically incorrect, option D does not capture the pun.",
+   concept:"Thomas frequently uses wordplay and puns. 'Grave' = serious + near death. Also note 'blinding sight' = paradox (blindness that reveals truth). CUET poem RCs test literary devices."},
+
+  // ── VOCABULARY — SYNONYMS ────────────────────────────────
+  {id:12,topic:"Vocabulary",type:"vocab",
+   text:"Choose the word CLOSEST in meaning to the word <em>INIMICAL</em>.",
+   options:["Beneficial","Hostile","Indifferent","Familiar"],
+   correct:1,
+   explanation:"'Inimical' means harmful or unfriendly; adverse or hostile to something. From Latin 'inimicus' (enemy). Example: 'Policies inimical to environmental conservation should be revoked.' The correct synonym is 'Hostile.'",
+   concept:"Latin root 'inimicus' → enemy. Inimical = hostile, harmful. Antonym: amicable. Often confused with 'inimitable' (matchless) — different word entirely."},
+
+  {id:13,topic:"Vocabulary",type:"vocab",
+   text:"Choose the word CLOSEST in meaning to the word <em>LACONIC</em>.",
+   options:["Verbose","Concise","Melancholy","Energetic"],
+   correct:1,
+   explanation:"'Laconic' means using very few words; brief and to the point. Origin: from Laconia (Sparta), where inhabitants were famous for terse speech. Antonym: verbose/loquacious. Example: 'His laconic reply — simply 'No' — ended the debate.'",
+   concept:"Laconic = brief, terse, using few words. Remember: Spartans (from Laconia) were famous for short, powerful statements. CUET frequently tests this word."},
+
+  {id:14,topic:"Vocabulary",type:"vocab",
+   text:"Choose the word most OPPOSITE in meaning to <em>PELLUCID</em>.",
+   options:["Transparent","Luminous","Opaque","Superficial"],
+   correct:2,
+   explanation:"'Pellucid' means translucently clear; easily understood (of prose, speech, etc.). Antonym is 'Opaque' (not clear; difficult to understand or see through). Example: 'His pellucid explanation made the complex topic accessible.' The opposite is writing or water that is murky/opaque.",
+   concept:"Pellucid = crystal clear (literal: transparent; figurative: easy to understand). Synonyms: lucid, limpid, transparent. CUET antonym questions often test literary/formal vocabulary."},
+
+  {id:15,topic:"Vocabulary",type:"vocab",
+   text:"Choose the word most OPPOSITE in meaning to <em>SYCOPHANTIC</em>.",
+   options:["Obsequious","Fawning","Forthright","Submissive"],
+   correct:2,
+   explanation:"'Sycophantic' means acting obsequiously towards someone important in order to gain an advantage; excessively flattering. Its antonym is 'Forthright' (direct, frank, outspoken). Options A (obsequious) and B (fawning) are synonyms of sycophantic. Option D (submissive) is related but not a true antonym.",
+   concept:"Sycophant = flatterer who tells powerful people what they want to hear. Synonyms: obsequious, fawning, toadying. Antonym: forthright, candid, blunt."},
+
+  {id:16,topic:"Vocabulary",type:"vocab",
+   text:"Select the correct meaning of the idiom: <em>TO BURN ONE'S BOATS</em>",
+   options:["To take a risk by setting sail in dangerous conditions","To cut off one's means of retreat; to commit oneself irrevocably to a course of action","To destroy evidence of a crime hastily","To exhaust all available resources in pursuing a goal"],
+   correct:1,
+   explanation:"'To burn one's boats' (or 'burn one's bridges') means to take an irreversible action that commits one completely, leaving no possibility of going back. Origin: ancient military strategy of burning ships after landing to prevent retreat, ensuring soldiers fought with total commitment.",
+   concept:"Military origin: Hernán Cortés/ancient generals burned ships/boats on arrival to prevent retreat. = Total commitment. Similar: 'cross the Rubicon' (Caesar's irreversible decision)."},
+
+  {id:17,topic:"Vocabulary",type:"vocab",
+   text:"Select the correct meaning of the idiom: <em>A NINE DAYS' WONDER</em>",
+   options:["An extraordinary event that takes nine days to unfold","Something that causes great excitement or interest for a short time but is quickly forgotten","A miracle that occurs every nine years","A person who is widely celebrated for exactly nine achievements"],
+   correct:1,
+   explanation:"'A nine days' wonder' refers to something or someone that attracts great attention and excitement for a brief period but is soon forgotten. The phrase implies the ephemeral nature of fame or sensational events. Example: 'The viral video was a nine days' wonder — forgotten within the week.'",
+   concept:"Nine days' wonder = brief sensation, quickly forgotten. Contrast with 'nine lives' (resilience) and 'dressed to the nines' (elaborately dressed). CUET tests idiom precision."},
+
+  {id:18,topic:"Vocabulary",type:"vocab",
+   text:"Choose the ONE-WORD SUBSTITUTION for: <em>'A person who pretends to be what he is not; one who wears a false appearance of virtue'</em>",
+   options:["Agnostic","Hypocrite","Pedant","Misanthrope"],
+   correct:1,
+   explanation:"A 'hypocrite' is a person who claims to have moral standards or beliefs to which their own behaviour does not conform; a pretender to virtue. 'Agnostic' = doubts existence of God. 'Pedant' = one obsessed with minor rules. 'Misanthrope' = one who hates humanity.",
+   concept:"Key OWS for CUET: Hypocrite (pretends virtue), Pedant (over-precise about rules), Egoist (self-centred), Altruist (selfless), Misanthrope (hates people), Philantrophist (loves humanity)."},
+
+  {id:19,topic:"Vocabulary",type:"vocab",
+   text:"Choose the ONE-WORD SUBSTITUTION for: <em>'Government by the few; a small group having control of a country'</em>",
+   options:["Plutocracy","Theocracy","Oligarchy","Gerontocracy"],
+   correct:2,
+   explanation:"'Oligarchy' means a form of government in which power is held by a small group of people. 'Plutocracy' = rule by the wealthy. 'Theocracy' = rule by religious authority. 'Gerontocracy' = rule by elderly people. All four are legitimate English words; precision matters.",
+   concept:"Government types OWS: Oligarchy (few), Plutocracy (rich), Theocracy (priests/God), Gerontocracy (elderly), Autocracy (one ruler), Meritocracy (merit-based), Ochlocracy (mob rule)."},
+
+  {id:20,topic:"Vocabulary",type:"vocab",
+   text:"Identify the INCORRECTLY SPELT word among the following:",
+   options:["Idiosyncrasy","Acquiescence","Supercilious","Conscientous"],
+   correct:3,
+   explanation:"The incorrect spelling is 'Conscientous' — the correct spelling is 'Conscientious' (note the 'i' before 'ous'). All other options are correctly spelled: Idiosyncrasy, Acquiescence (often misspelled as 'acquiesance'), and Supercilious.",
+   concept:"Commonly misspelled formal words: Conscientious, Accommodate (double c, double m), Millennium (double l, double n), Liaison, Questionnaire, Occurrence. CUET tests these frequently."},
+
+  {id:21,topic:"Vocabulary",type:"vocab",
+   text:"Select the CORRECT meaning of the phrase: <em>TO LEAVE NO STONE UNTURNED</em>",
+   options:["To destroy everything in one's path","To make every possible effort to achieve something","To refuse to accept responsibility for a failure","To investigate a matter so thoroughly that no evidence is overlooked"],
+   correct:1,
+   explanation:"'To leave no stone unturned' means to try every possible means or make every effort to find or achieve something. Example: 'She left no stone unturned in her quest to find the missing document.' Note: Option D is close but focuses on investigation rather than the broader meaning of exhausting all efforts.",
+   concept:"'Leave no stone unturned' = exhaust all means. Origin: Greek legend (Polycrates of Athens, who searched everywhere for treasure). The focus is on determined, thorough effort."},
+
+  {id:22,topic:"Vocabulary",type:"vocab",
+   text:"Which of the following is the ANTONYM of <em>RECONDITE</em>?",
+   options:["Abstruse","Esoteric","Familiar","Cryptic"],
+   correct:2,
+   explanation:"'Recondite' means not known by many people; obscure, abstruse, or dealing with little-known subjects. Its antonym is 'Familiar' (well-known, commonly understood). Options A (abstruse), B (esoteric), and D (cryptic) are all synonyms of recondite.",
+   concept:"Recondite = obscure, little-known (literally: 'hidden away'). CUET antonym traps: when all options look similar, find the one that is clearly opposite. Here, A/B/D all mean 'obscure' — only C is opposite."},
+
+  // ── GRAMMAR ──────────────────────────────────────────────
+  {id:23,topic:"Grammar",type:"grammar",
+   text:"Identify the part of the sentence that contains a grammatical error:\n\n<em>(A) Neither the principal / (B) nor the teachers / (C) was present / (D) at the ceremony.</em>",
+   options:["(A) Neither the principal","(B) nor the teachers","(C) was present","(D) at the ceremony"],
+   correct:2,
+   explanation:"The error is in part (C). When 'neither...nor' connects two subjects, the verb agrees with the subject CLOSER to the verb. Here, 'the teachers' (plural) is closer to the verb, so the verb should be 'were' (not 'was'). Correct: '...nor the teachers were present...'",
+   concept:"Neither/nor, either/or rule (Proximity Rule): Verb agrees with the nearer subject. 'Neither the dog nor the cats WERE present.' If singular is nearer: 'Neither the cats nor the dog WAS present.'"},
+
+  {id:24,topic:"Grammar",type:"grammar",
+   text:"Identify the part of the sentence that contains a grammatical error:\n\n<em>(A) She is one of / (B) those students who / (C) has always excelled / (D) in examinations.</em>",
+   options:["(A) She is one of","(B) those students who","(C) has always excelled","(D) in examinations"],
+   correct:2,
+   explanation:"The error is in part (C). The relative pronoun 'who' refers to 'those students' (plural), so the verb must be plural: 'have always excelled' (not 'has'). The sentence structure is: 'She is one of [those students who have always excelled in examinations].'",
+   concept:"'One of those who/that' takes a plural verb because the relative clause modifies the plural noun ('those students'), not 'one.' Cf: 'She is the only one who HAS excelled' (singular)."},
+
+  {id:25,topic:"Grammar",type:"grammar",
+   text:"Choose the correct form to complete the sentence:\n\nBy the time the ambulance arrived, the patient ________ unconscious for over an hour.",
+   options:["was","had been","has been","would be"],
+   correct:1,
+   explanation:"'Had been' (Past Perfect Continuous) is required here. The sentence describes an action (being unconscious) that began before a specific point in the past (the ambulance arriving) and continued up to that point. 'Was' (Simple Past) does not convey the duration; 'has been' is Present Perfect (wrong tense); 'would be' is conditional (wrong mood).",
+   concept:"Past Perfect ('had been') = an action completed before another past action. Past Perfect Continuous ('had been + Ving') = emphasises duration before another past event."},
+
+  {id:26,topic:"Grammar",type:"grammar",
+   text:"Choose the correct form of the sentence in Passive Voice:\n\nActive: <em>'The committee will announce the results tomorrow.'</em>",
+   options:["The results will be announced by the committee tomorrow.","The results are announced by the committee tomorrow.","The results would be announced by the committee tomorrow.","The results will have been announced by the committee tomorrow."],
+   correct:0,
+   explanation:"Active: 'The committee will announce...' → Passive: 'The results will be announced by the committee tomorrow.' Rule: Future Simple Active (will + V1) → Future Simple Passive (will be + V3). The agent 'by the committee' is retained. Option B uses Simple Present (incorrect tense). Option C changes will to would (conditional). Option D uses Future Perfect (overcomplicated).",
+   concept:"Passive voice formula: Object + Aux verb (form of 'be') + Past Participle + (by + Agent). Tense of 'be' must match original tense. Simple Future: will be + V3."},
+
+  {id:27,topic:"Grammar",type:"grammar",
+   text:"Choose the correct form of Reported Speech:\n\nDirect: <em>The teacher said, 'You must submit your assignment by Friday.'</em>",
+   options:["The teacher said that you must submit your assignment by Friday.","The teacher said that they had to submit their assignment by Friday.","The teacher told them that they must submit your assignment by Friday.","The teacher said that I had to submit my assignment by Friday."],
+   correct:1,
+   explanation:"In reported (indirect) speech, 'must' (obligation) becomes 'had to' when the reporting verb is in past tense. 'You' (second person) changes to 'they' (third person, referring to the students). 'By Friday' does not change as it is a specific time, not a relative expression. Option A keeps 'must' (wrong — should change). Option C mixes pronouns. Option D uses 'I' (wrong person).",
+   concept:"Narration rules: 'must' (obligation) → 'had to'. Pronouns shift based on context. Time expressions: 'today'→'that day', 'tomorrow'→'the next day', 'yesterday'→'the day before'. Specific dates don't change."},
+
+  {id:28,topic:"Grammar",type:"grammar",
+   text:"Select the option that best improves the underlined part of the sentence:\n\nThe discovery of new antibiotics <u>have been considered</u> a major breakthrough in the fight against drug-resistant bacteria.",
+   options:["have been considered","has been considered","is being considered","were considered"],
+   correct:1,
+   explanation:"The subject of the sentence is 'The discovery' (singular noun phrase). Therefore, the verb must be singular: 'has been considered' (Present Perfect Passive, singular). 'Have been considered' uses the plural form (incorrect). 'Is being considered' (Present Continuous Passive) changes the meaning. 'Were considered' (Simple Past Passive) changes the tense unnecessarily.",
+   concept:"Subject-verb agreement: The head noun of the subject phrase determines agreement. 'The discovery [of new antibiotics]' — 'discovery' is singular. Prepositional phrases don't change subject number."},
+
+  {id:29,topic:"Grammar",type:"grammar",
+   text:"Choose the sentence with the CORRECT use of articles:\n",
+   options:["She gave a honest answer to his question.","He is an European who has lived in India for a decade.","The honesty is the best policy.","An apple a day keeps the doctor away."],
+   correct:3,
+   explanation:"Option D is correct: 'An apple a day keeps the doctor away.' 'An' is used before 'apple' (vowel sound). Option A: 'a honest' is wrong — 'honest' begins with a vowel sound /ɒ/, so 'an' is needed: 'an honest answer.' Option B: 'a European' — 'European' begins with /j/ (consonant sound), so 'a' is correct. Wait — actually B is wrong because it says 'an European' (incorrect). Option C: 'The honesty is the best policy' — the article 'the' should not precede a general abstract noun used as a proverb.",
+   concept:"Article rule: 'a/an' depends on SOUND, not spelling. 'An hour' (silent h), 'a university' (/juː/), 'an honest man' (/ɒ/), 'a European' (/j/). 'The' is not used with abstract nouns in proverbs."},
+
+  {id:30,topic:"Grammar",type:"grammar",
+   text:"Fill in the blank with the most appropriate preposition:\n\n<em>The accused was charged ________ committing fraud and was subsequently convicted ________ all counts.</em>",
+   options:["for / on","with / on","of / in","with / in"],
+   correct:1,
+   explanation:"The correct prepositions are: 'charged WITH' (someone is charged with a crime) and 'convicted ON' (convicted on all counts). 'Charged for' and 'charged of' are incorrect collocations in formal/legal English. 'Convicted on' (on all counts/charges) is the standard legal expression.",
+   concept:"Legal collocations: 'charged with', 'convicted on/of', 'acquitted of', 'sentenced to', 'accused of', 'guilty of', 'innocent of'. Preposition collocations are heavily tested in CUET."},
+
+  {id:31,topic:"Grammar",type:"grammar",
+   text:"Select the option that correctly fills the blank:\n\n<em>I wish I ________ more time to revise before the examination yesterday.</em>",
+   options:["had","have had","had had","would have"],
+   correct:2,
+   explanation:"'I wish + Past Perfect (had had)' expresses a regret about a past situation that cannot be changed. The event (not having time to revise) happened BEFORE yesterday's exam, making Past Perfect essential. 'I wish I had' uses simple past (refers to present wishes). 'Have had' is Present Perfect. 'Would have' is not used after 'wish' in standard grammar.",
+   concept:"'Wish' + tense usage: Wish + Past Simple = present wish ('I wish I had money' — now). Wish + Past Perfect = past regret ('I wish I had studied' — before an event). Wish + would = future wish."},
+
+  // ── PARAJUMBLES ──────────────────────────────────────────
+  {id:32,topic:"Parajumbles",type:"parajumble",
+   text:"Arrange the following sentences (P, Q, R, S) in the correct logical order to form a coherent paragraph:\n\n<strong>P.</strong> However, the consequences of sleep deprivation extend well beyond mere tiredness.\n<strong>Q.</strong> In our productivity-obsessed culture, sleep is often treated as a luxury rather than a necessity.\n<strong>R.</strong> Chronic lack of sleep has been linked to cardiovascular disease, impaired cognitive function, and weakened immunity.\n<strong>S.</strong> Many high-achievers boast about surviving on four or five hours of sleep, wearing their exhaustion as a badge of honour.",
+   options:["Q-S-P-R","S-Q-R-P","P-Q-S-R","Q-P-S-R"],
+   correct:0,
+   explanation:"The logical flow is: Q (introduces the cultural attitude towards sleep) → S (gives a specific example of this attitude — high-achievers boasting) → P (transition: 'However' introduces the counterpoint — consequences beyond tiredness) → R (elaborates on those consequences). The 'However' in P signals a contrast, and it must follow a statement about treating sleep dismissively (Q+S), with R listing the specific consequences mentioned in P.",
+   concept:"Parajumble strategy: (1) Find the opening sentence (introduces topic, no pronoun referring back). (2) Find connectors: 'However,' 'Moreover,' 'Therefore.' (3) Pair sentences that logically flow. Here Q is the topic sentence."},
+
+  {id:33,topic:"Parajumbles",type:"parajumble",
+   text:"Arrange the following sentences (P, Q, R, S) in the correct logical order:\n\n<strong>P.</strong> This technology, once the stuff of science fiction, is now being deployed in courtrooms, airports, and public squares worldwide.\n<strong>Q.</strong> Civil liberties organisations argue that such surveillance without consent creates a chilling effect on free expression and assembly.\n<strong>R.</strong> Facial recognition technology has advanced rapidly over the past decade, achieving accuracy rates that once seemed implausible.\n<strong>S.</strong> Proponents counter that it is an indispensable tool for law enforcement and national security.",
+   options:["R-P-Q-S","P-R-S-Q","R-Q-P-S","P-Q-R-S"],
+   correct:0,
+   explanation:"Order: R (introduces facial recognition technology and its rapid advancement) → P ('this technology' refers back to R's subject; describes its current deployment) → Q (introduces a counterpoint from civil liberties groups) → S ('counter' signals that S is a response to Q's argument). The word 'counter' in S makes it the response to Q, not the initiator.",
+   concept:"'Proponents counter...' means 'responding to critics.' So Q (critics) MUST come before S (response). P uses 'this technology' — a referring pronoun that must follow the introduction of the technology (R)."},
+
+  {id:34,topic:"Parajumbles",type:"parajumble",
+   text:"Arrange the following sentences (P, Q, R, S) in the correct logical order:\n\n<strong>P.</strong> It is, perhaps, the only subject that contains within it the entirety of human experience.\n<strong>Q.</strong> Science tells us how; literature asks why.\n<strong>R.</strong> In an age that prizes data and measurable outcomes above all else, the study of literature may seem anachronistic.\n<strong>S.</strong> Yet literature does something no algorithm can: it cultivates empathy, which is the foundation of civilised society.",
+   options:["R-Q-S-P","P-R-S-Q","R-S-Q-P","R-P-Q-S"],
+   correct:0,
+   explanation:"Order: R (sets up the argument — literature seems outdated in a data age) → Q (concise contrast: science vs. literature's purpose) → S ('Yet' signals the counterargument — what literature uniquely does) → P ('It is... perhaps the only subject' is the culminating claim about literature's unique scope). P is the conclusion, S leads to it via empathy/civilisation argument.",
+   concept:"Sentence P ('It is, perhaps, the only subject...') has no referent yet and works as a culminating claim — it goes last. 'Yet' in S = counterargument connector. 'Science tells us how; literature asks why' is a pivot sentence that must follow a contrast setup (R)."},
+
+  {id:35,topic:"Parajumbles",type:"parajumble",
+   text:"Arrange the following sentences (P, Q, R, S) in the correct logical order:\n\n<strong>P.</strong> This stark inequality raises urgent questions about the ethics of global pharmaceutical patents.\n<strong>Q.</strong> In wealthy nations, breakthrough cancer treatments are available to patients within months of approval.\n<strong>R.</strong> Meanwhile, in low-income countries, millions die of diseases for which affordable treatments have existed for decades.\n<strong>S.</strong> At the heart of this disparity lies an economic model that prioritises profit over the fundamental human right to health.",
+   options:["Q-R-P-S","R-Q-S-P","Q-S-R-P","P-Q-R-S"],
+   correct:0,
+   explanation:"Order: Q (introduces the situation in wealthy countries — available treatments) → R ('Meanwhile' signals the contrast — poor countries) → P ('This stark inequality' refers back to the Q-R contrast) → S (root cause analysis: economic model). P says 'this stark inequality raises questions' — which must follow the establishment of the inequality (Q+R). S is the analytical conclusion.",
+   concept:"'Meanwhile' = contrast/parallel signal. 'This stark inequality' in P is a referring phrase — it cannot open the paragraph. 'At the heart of' = analytical/concluding phrase, usually appears last or near last."},
+
+  // ── VERBAL ABILITY ────────────────────────────────────────
+  {id:36,topic:"Verbal Ability",type:"verbal",
+   text:"Choose the most appropriate word to fill in the blank:\n\n<em>Despite the ________ of evidence against him, the defence lawyer managed to secure an acquittal through a procedural technicality.</em>",
+   options:["dearth","preponderance","ambiguity","irrelevance"],
+   correct:1,
+   explanation:"'Preponderance' means the quality or fact of being greater in number, quantity, or importance. 'A preponderance of evidence' is also a standard legal phrase meaning a weight of evidence strongly favouring one side. The sentence's 'Despite...' structure requires that the evidence against the accused was strong (making the acquittal surprising). 'Dearth' (scarcity) would make the acquittal unsurprising. 'Ambiguity' and 'Irrelevance' change the meaning.",
+   concept:"Sentence completion strategy: Identify the logical relationship (contrast, cause-effect). 'Despite' = contrast. A surprising acquittal requires overwhelming evidence against. 'Preponderance of evidence' is a standard legal collocation."},
+
+  {id:37,topic:"Verbal Ability",type:"verbal",
+   text:"Choose the most appropriate word to fill in the blank:\n\n<em>The professor's lectures were so ________ that students found themselves re-reading the same sentence multiple times without comprehension.</em>",
+   options:["lucid","engaging","abstruse","succinct"],
+   correct:2,
+   explanation:"'Abstruse' means difficult to understand; obscure. The sentence describes lectures that are so incomprehensible that students re-read without understanding — this requires a word meaning 'unclear/obscure.' 'Lucid' (clear) is the opposite. 'Engaging' (interesting) would not cause comprehension difficulties. 'Succinct' (brief) is unrelated to comprehensibility.",
+   concept:"Abstruse = difficult to understand. Synonyms: recondite, esoteric, cryptic, arcane. Antonyms: lucid, pellucid, transparent, perspicuous. CUET often uses formal academic vocabulary in fill-ins."},
+
+  {id:38,topic:"Verbal Ability",type:"verbal",
+   text:"Select the CORRECT analogy:\n\n<em>TIMOROUS : BOLDNESS :: PENURIOUS : ?</em>",
+   options:["Wealth","Poverty","Generosity","Frugality"],
+   correct:0,
+   explanation:"'Timorous' means lacking courage (timid); its opposite quality is 'Boldness.' The analogy is: [word] : [quality it LACKS]. 'Penurious' means extremely poor or unwilling to spend money (miserly). The quality it lacks is 'Wealth.' (Alternatively: penurious = extremely miserly, so it lacks 'Generosity' — but the primary analogy tracks the direct lacking-quality pattern: timorous lacks boldness; penurious lacks wealth.)",
+   concept:"Timorous = excessively fearful/timid. Penurious = extremely poor/stingy. Analogy type: word : quality it lacks. Boldness is what timorous people lack; Wealth is what penurious people lack."},
+
+  {id:39,topic:"Verbal Ability",type:"verbal",
+   text:"Select the CORRECT analogy:\n\n<em>PHYSICIAN : STETHOSCOPE :: CARTOGRAPHER : ?</em>",
+   options:["Telescope","Compass","Theodolite","Sextant"],
+   correct:1,
+   explanation:"A physician's primary diagnostic tool is the stethoscope. A cartographer (map-maker) uses a compass as their primary instrument for direction and measurement. A telescope is used by astronomers. A theodolite (used by surveyors for angles) and a sextant (used by navigators for celestial positioning) are not the cartographer's primary tool.",
+   concept:"Analogy type: professional : primary instrument. Cartographer = map-maker. Key tool: compass (for directions). Sextant = navigator. Theodolite = surveyor. Telescope = astronomer."},
+
+  {id:40,topic:"Verbal Ability",type:"verbal",
+   text:"Choose the BEST sentence to complete the given paragraph:\n\n<em>The concept of 'digital detox' — intentionally disconnecting from electronic devices — has gained considerable traction in recent years. Proponents argue that constant connectivity fragments attention, disrupts sleep, and contributes to anxiety. ________</em>",
+   options:["Most people, however, continue to use their smartphones for an average of four hours per day.","Smartphones were first introduced commercially in 2007 with the launch of the Apple iPhone.","Critics, however, argue that the benefits of connectivity — access to information, community, and opportunity — are distributed unequally, making disconnection a privilege accessible mainly to the already-advantaged.","Digital detox retreats in rural areas have become a lucrative sector of the wellness tourism industry."],
+   correct:2,
+   explanation:"The paragraph sets up a debate about digital detox (pro-detox view stated). The next sentence should provide a substantive counterpoint. Option C does this — it introduces critics who challenge the simplicity of the 'disconnect = better' narrative by raising equity concerns. Option A merely states a statistic without engaging the argument. Option B is a historical non sequitur. Option D goes off-topic into wellness tourism economics.",
+   concept:"Paragraph completion: Match the tone and logic of the preceding text. The paragraph is analytical/argumentative. The next sentence should either extend or counter the stated view with equal intellectual weight."},
+
+  {id:41,topic:"Verbal Ability",type:"verbal",
+   text:"Choose the word that does NOT belong in the following group:\n\n<em>Garrulous, Loquacious, Voluble, Laconic, Verbose</em>",
+   options:["Garrulous","Loquacious","Laconic","Voluble"],
+   correct:2,
+   explanation:"'Laconic' means using very few words — it is the ODD ONE OUT. All others (Garrulous, Loquacious, Voluble, Verbose) mean tending to talk a great deal; wordy. 'Laconic' is their antonym. This tests whether students know that one word in the group has the opposite meaning.",
+   concept:"Synonyms for 'talkative/wordy': Garrulous, Loquacious, Voluble, Verbose, Prolix, Effusive. Antonyms: Laconic, Taciturn, Reticent, Terse, Succinct."},
+
+  {id:42,topic:"Verbal Ability",type:"verbal",
+   text:"Fill in the blank with the correct pair of words:\n\n<em>The jury's decision was not a ________ of the defendant's character but rather a ________ of the inadequacy of the prosecution's evidence.</em>",
+   options:["condemnation / reflection","vindication / condemnation","acquittal / rejection","indictment / reflection"],
+   correct:3,
+   explanation:"The sentence structure sets up a contrast: the decision was NOT X but rather Y. The jury's decision (an acquittal) is 'not an indictment (formal accusation/judgment against) of the defendant's character' — meaning the jury wasn't condemning the person — 'but rather a reflection (a sign/indicator) of inadequate prosecution evidence.' 'Indictment' fits 'not-negative-judgment-of-character' perfectly. 'Reflection of' = indicative of.",
+   concept:"'Indictment' (noun) = formal charge; also figuratively = a strong criticism/sign of something negative. 'Reflection of' = a sign that reveals something. CUET paired blanks require checking BOTH words fit simultaneously."},
+
+  // ── MORE GRAMMAR & VOCABULARY ─────────────────────────────
+  {id:43,topic:"Grammar",type:"grammar",
+   text:"Identify the sentence that uses the SUBJUNCTIVE MOOD correctly:",
+   options:["If I was you, I would apologise immediately.","She suggested that he apologises to the committee.","The doctor recommended that the patient rest for at least a week.","He wishes that the project is completed on time."],
+   correct:2,
+   explanation:"Option C correctly uses the subjunctive mood: 'recommended that the patient REST' — subjunctive uses the base form of the verb (not 'rests' or 'is resting'). Option A: 'was' should be 'were' (subjunctive: 'If I WERE you'). Option B: 'he apologises' should be 'he apologise' (base form after 'suggested that'). Option D: 'is completed' should be 'were completed' (wish = subjunctive).",
+   concept:"Subjunctive mood: used after 'suggest/recommend/demand/insist/require that...' → base verb (no -s, no 'is/was'). 'I wish/If I were...' uses 'were' regardless of subject. Very frequently tested in CUET."},
+
+  {id:44,topic:"Grammar",type:"grammar",
+   text:"Choose the CORRECTLY punctuated sentence:",
+   options:["Its a well known fact that the earth revolves around the sun.","It's a well-known fact that the earth revolves around the sun.","Its a well-known fact, that the earth revolves around the sun.","It's a well known fact, that the earth revolves around the sun."],
+   correct:1,
+   explanation:"Option B is correct: 'It's' (contraction of 'It is') with an apostrophe, and 'well-known' is hyphenated (compound adjective before noun). Option A: 'Its' without apostrophe is the possessive pronoun (incorrect here — we need the contraction). Option C: uses 'Its' (wrong) and an unnecessary comma. Option D: 'well known' without hyphen before a noun is incorrect formal usage.",
+   concept:"'It's' (it is) vs 'Its' (possessive). Compound adjectives before nouns require hyphens: well-known, fast-moving, long-term. After nouns: no hyphen ('the fact is well known'). Both apostrophes and hyphens are tested."},
+
+  {id:45,topic:"Vocabulary",type:"vocab",
+   text:"Choose the meaning of the underlined word in the sentence:\n\n<em>The politician's <u>equivocal</u> response to the question about corruption left the journalists deeply unsatisfied.</em>",
+   options:["Clear and unambiguous","Deliberately vague and ambiguous to avoid commitment","Angry and defensive","Factually incorrect"],
+   correct:1,
+   explanation:"'Equivocal' means open to more than one interpretation; not clear or decided; deliberately ambiguous. Politicians often give equivocal answers to avoid committing to a position. Synonym: ambiguous, evasive. Antonym: unequivocal (perfectly clear). The prefix 'equi-' (equal) + 'vocal' (voice) = able to be interpreted in equal/multiple ways.",
+   correct:1,
+   explanation:"'Equivocal' means open to more than one interpretation; deliberately ambiguous or evasive. Key: 'equi-' = equal, 'vocal' = voice → can be interpreted equally in multiple ways. 'Unequivocal' is its antonym meaning 'absolutely clear.'",
+   concept:"Equivocal = ambiguous, evasive. Equivocate (verb) = speak ambiguously. Unequivocal = completely clear. Related: prevaricate (speak evasively to avoid truth), circumlocute (speak in circles)."},
+
+  {id:46,topic:"Verbal Ability",type:"verbal",
+   text:"Choose the BEST word or phrase to complete the sentence:\n\n<em>The new regulation, far from being a burden on businesses, is actually ________ to long-term economic stability.</em>",
+   options:["detrimental","conducive","antithetical","peripheral"],
+   correct:1,
+   explanation:"'Conducive' means making a certain situation or outcome likely or possible; contributing to. 'Conducive TO' something = helpful for it. The sentence structure ('far from being a burden... actually ___') indicates a positive outcome is being stated. 'Detrimental' (harmful) and 'antithetical' (completely opposed) are negative. 'Peripheral' (marginal/unimportant) doesn't convey a positive contribution.",
+   concept:"'Conducive to' = contributing positively to. Collocations: 'conducive to growth/learning/stability.' Antonyms: detrimental to, injurious to. CUET tests 'conducive' frequently as a fill-in."},
+
+  {id:47,topic:"Grammar",type:"grammar",
+   text:"Choose the sentence in which the DANGLING MODIFIER is correctly identified and corrected:\n\n<em>Original: Walking along the riverbank, the sunset appeared breathtaking.</em>",
+   options:["Walking along the riverbank, breathtaking appeared the sunset.","As we walked along the riverbank, the sunset appeared breathtaking.","The sunset, walking along the riverbank, appeared breathtaking.","Walking along the riverbank, it appeared that the sunset was breathtaking."],
+   correct:1,
+   explanation:"The original has a dangling modifier: 'Walking along the riverbank' should modify the subject of the main clause, but the grammatical subject is 'the sunset' (which cannot walk). Option B correctly fixes this by introducing 'we' as the subject who is walking. Option D introduces a clunky 'it appeared' construction. Options A and C are either grammatically awkward or still have the modifier issue.",
+   concept:"Dangling modifier: A phrase that does not logically modify the grammatical subject. Fix: restructure so the subject of the modifier matches the subject of the main clause. 'Having finished the exam, the students celebrated' — correct (students finished AND celebrated)."},
+
+  {id:48,topic:"Parajumbles",type:"parajumble",
+   text:"Arrange sentences P, Q, R, S in the correct order:\n\n<strong>P.</strong> Without curiosity, exploration ends and knowledge stagnates.\n<strong>Q.</strong> Curiosity is often dismissed as childish or impractical in adult professional life.\n<strong>R.</strong> Yet history is replete with examples of transformative discoveries driven not by necessity but by sheer wonder.\n<strong>S.</strong> Newton's inquiry into falling apples, Fleming's accidental observation of mould, and Darwin's meticulous interest in finches all originated in an essentially playful engagement with the world.",
+   options:["Q-R-S-P","P-Q-R-S","R-S-P-Q","Q-S-R-P"],
+   correct:0,
+   explanation:"Order: Q (introduces the dismissal of curiosity in adult life) → R ('Yet' = counterargument: history shows curiosity drives discovery) → S (provides specific historical examples supporting R) → P (concluding argument: without curiosity, knowledge stagnates — the stakes). S directly elaborates on R's claim with examples. P is the conclusion because it states the consequence of losing curiosity.",
+   concept:"Q is the topic sentence (introduces the issue). R counters with 'Yet.' S supports R with examples (Newton, Fleming, Darwin). P concludes with the cost of curiosity's absence. Specific examples (S) follow general claims (R)."},
+
+  {id:49,topic:"Vocabulary",type:"vocab",
+   text:"Choose the CORRECT meaning of the idiom: <em>TO READ BETWEEN THE LINES</em>",
+   options:["To read very slowly and carefully, line by line","To understand a hidden or implied meaning that is not directly stated","To skip irrelevant sections of a text and focus only on important parts","To misinterpret the intended message of a written document"],
+   correct:1,
+   explanation:"'To read between the lines' means to look for or find a meaning that is hidden or implied rather than directly stated. It describes the ability to infer the unstated message behind words. Example: 'Her reply was polite, but reading between the lines, I could tell she was furious.' This idiom is tested very frequently in CUET English.",
+   concept:"Key CUET idioms: Read between the lines (find implied meaning), Beat around the bush (avoid main topic), Bite the bullet (endure something painful), Hit the nail on the head (exactly right), Spill the beans (reveal a secret)."},
+
+  {id:50,topic:"Verbal Ability",type:"verbal",
+   text:"Four sentences are given, one of which is GRAMMATICALLY CORRECT. Identify it:",
+   options:["She is taller than me in the group by far.","She is the tallest of all the students in her group by far.","She is more taller than all the other students in her group.","She is the most tallest student in her group."],
+   correct:1,
+   explanation:"Option B is correct: 'She is the tallest of all the students in her group by far.' Superlative adjective 'tallest' correctly used with 'the' and 'of all.' Option A: 'taller than me' is comparative (not superlative); placement of 'by far' is awkward. Option C: 'more taller' is a double comparative (redundant). Option D: 'most tallest' is a double superlative (incorrect — never use 'most' with -est forms).",
+   concept:"Double comparatives/superlatives are ALWAYS wrong: 'more taller,' 'most tallest,' 'more better.' Use either -er/-est OR more/most, never both. Superlatives: use 'the' and compare within a group ('of all the...')."}
+];
+
+/* =========================================================
+   QUIZ STATE
+   ========================================================= */
+let currentQ=0;
+let answers=new Array(QUESTIONS.length).fill(null);
+let startTime=null;
+let timerInterval=null;
+let timeLeft=3600;
+let quizStarted=false;
+const TOTAL_TIME=3600;
+
+/* =========================================================
+   LOCAL STORAGE
+   ========================================================= */
+function saveState(){
+  if(!quizStarted)return;
+  localStorage.setItem('cuet_en_answers',JSON.stringify(answers));
+  localStorage.setItem('cuet_en_currentQ',currentQ);
+  localStorage.setItem('cuet_en_timeLeft',timeLeft);
+  localStorage.setItem('cuet_en_started','1');
+}
+function loadState(){
+  if(!localStorage.getItem('cuet_en_started'))return false;
+  try{
+    answers=JSON.parse(localStorage.getItem('cuet_en_answers'))||new Array(QUESTIONS.length).fill(null);
+    currentQ=parseInt(localStorage.getItem('cuet_en_currentQ'))||0;
+    timeLeft=parseInt(localStorage.getItem('cuet_en_timeLeft'))||TOTAL_TIME;
+    return true;
+  }catch(e){return false;}
+}
+function clearState(){
+  ['cuet_en_answers','cuet_en_currentQ','cuet_en_timeLeft','cuet_en_started'].forEach(k=>localStorage.removeItem(k));
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* =========================================================
+   START
+   ========================================================= */
+function startQuiz(){
+  loadState();
+  quizStarted=true;
+  showScreen('quiz');
+  buildPalette();
+  renderQuestion(currentQ);
+  startTimer();
+}
+
+/* =========================================================
+   TIMER
+   ========================================================= */
+function startTimer(){
+  updateTimerDisplay();
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    saveState();
+    updateTimerDisplay();
+    if(timeLeft<=0){clearInterval(timerInterval);submitTest();}
+  },1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  const str=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timerText').textContent=str;
+  document.getElementById('sideTime').textContent=str;
+  const el=document.getElementById('timerDisplay');
+  el.classList.remove('warning','danger');
+  if(timeLeft<=300)el.classList.add('danger');
+  else if(timeLeft<=600)el.classList.add('warning');
+}
+
+/* =========================================================
+   RENDER QUESTION
+   ========================================================= */
+function renderQuestion(idx){
+  currentQ=idx;
+  const q=QUESTIONS[idx];
+  const area=document.getElementById('questionArea');
+  const typeClass={rc:'rc',vocab:'vocab',grammar:'grammar',parajumble:'parajumble',verbal:'verbal'}[q.type]||'verbal';
+  const typeName={rc:'Reading Comprehension',vocab:'Vocabulary',grammar:'Grammar',parajumble:'Parajumble',verbal:'Verbal Ability'}[q.type]||'';
+  const letters=['A','B','C','D'];
+
+  // Passage block if applicable
+  let passageHtml='';
+  if(q.passageId&&PASSAGES[q.passageId]){
+    const p=PASSAGES[q.passageId];
+    passageHtml=`<div class="passage-box"><strong>${p.label}</strong>${p.text.replace(/\n/g,'<br/>')}</div>`;
+  }
+
+  const optHTML=q.options.map((opt,i)=>`
+    <button class="option-btn ${answers[idx]===i?'selected':''}" onclick="selectAnswer(${i})">
+      <span class="option-letter" style="${answers[idx]===i?'background:var(--teal);color:#fff':''}">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`).join('');
+
+  area.innerHTML=`
+    <div class="q-meta">
+      <span class="q-number">Q ${idx+1} / ${QUESTIONS.length}</span>
+      <span class="q-topic-tag">${q.topic}</span>
+      <span class="q-type-tag ${typeClass}">${typeName}</span>
+    </div>
+    ${passageHtml}
+    <div class="q-text">${q.text.replace(/\n/g,'<br/>')}</div>
+    <div class="options-list">${optHTML}</div>`;
+
+  const pct=Math.round(((idx+1)/QUESTIONS.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`Question ${idx+1} of ${QUESTIONS.length}`;
+  document.getElementById('nextBtn').textContent=idx<QUESTIONS.length-1?'Next →':'Last Q';
+  updatePalette();
+  updateSidebarStats();
+  saveState();
+  area.scrollTop=0;
+}
+
+/* =========================================================
+   SELECT ANSWER
+   ========================================================= */
+function selectAnswer(optIdx){
+  answers[currentQ]=optIdx;
+  document.querySelectorAll('.option-btn').forEach((btn,i)=>{
+    btn.classList.toggle('selected',i===optIdx);
+    btn.querySelector('.option-letter').style.background=i===optIdx?'var(--teal)':'';
+    btn.querySelector('.option-letter').style.color=i===optIdx?'#fff':'';
+  });
+  updatePalette();updateSidebarStats();saveState();
+}
+function skipQ(){goTo(currentQ+1<QUESTIONS.length?currentQ+1:currentQ);}
+function goTo(idx){if(idx<0||idx>=QUESTIONS.length)return;renderQuestion(idx);}
+
+/* =========================================================
+   PALETTE
+   ========================================================= */
+function buildPalette(){
+  document.getElementById('palette').innerHTML=QUESTIONS.map((_,i)=>
+    `<button class="palette-btn" id="pb${i}" onclick="goTo(${i})">${i+1}</button>`).join('');
+}
+function updatePalette(){
+  QUESTIONS.forEach((_,i)=>{
+    const btn=document.getElementById('pb'+i);if(!btn)return;
+    btn.classList.remove('answered','current');
+    if(i===currentQ)btn.classList.add('current');
+    else if(answers[i]!==null)btn.classList.add('answered');
+  });
+}
+function updateSidebarStats(){
+  const ans=answers.filter(a=>a!==null).length;
+  document.getElementById('sideAnswered').textContent=ans;
+  document.getElementById('sideUnanswered').textContent=QUESTIONS.length-ans;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+function openModal(){
+  const ans=answers.filter(a=>a!==null).length;
+  document.getElementById('modalAnswered').textContent=ans;
+  document.getElementById('modalUnanswered').textContent=QUESTIONS.length-ans;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+function submitTest(){
+  clearInterval(timerInterval);closeModal();clearState();
+  const timeTaken=TOTAL_TIME-timeLeft;
+  buildResultScreen(timeTaken);
+  showScreen('result');window.scrollTo(0,0);
+}
+
+/* =========================================================
+   RESULT
+   ========================================================= */
+function buildResultScreen(timeTaken){
+  let correct=0,wrong=0,skipped=0,score=0;
+  const topicMap={};
+  QUESTIONS.forEach((q,i)=>{
+    if(!topicMap[q.topic])topicMap[q.topic]={correct:0,total:0};
+    topicMap[q.topic].total++;
+    if(answers[i]===null){skipped++;}
+    else if(answers[i]===q.correct){correct++;score+=5;topicMap[q.topic].correct++;}
+    else{wrong++;score-=1;}
+  });
+  const maxScore=QUESTIONS.length*5;
+  const pct=Math.max(0,Math.round((score/maxScore)*100));
+  const accuracy=correct+wrong>0?Math.round((correct/(correct+wrong))*100):0;
+  const timeMins=Math.floor(timeTaken/60),timeSecs=timeTaken%60;
+  const timeStr=`${timeMins}m ${timeSecs}s`;
+  const perf=score>=200?{msg:'Outstanding! 🏆',sub:'Exceptional command of English. CUET-ready!'}:
+             score>=150?{msg:'Very Good! 🌟',sub:'Strong performance. Refine grammar and vocab.'}:
+             score>=100?{msg:'Good Effort 📚',sub:'Above average. Focus on RC and parajumbles.'}:
+             score>=50 ?{msg:'Keep Practising 💪',sub:'Work on vocabulary and grammar rules daily.'}:
+                        {msg:'Needs Improvement 🔧',sub:'Revise NCERT + read English newspapers daily.'};
+  const radius=68;const circ=2*Math.PI*radius;
+  const pctSafe=Math.max(0,Math.min(100,pct));
+  const offset=circ-(pctSafe/100)*circ;
+  const circleColor=pct>=60?'var(--teal)':pct>=40?'var(--amber)':'var(--rose)';
+
+  const topicRows=Object.entries(topicMap).map(([name,data])=>{
+    const tp=Math.round((data.correct/data.total)*100);
+    const bc=tp>=70?'var(--teal)':tp>=40?'var(--amber)':'var(--rose)';
+    const st=tp>=70?'💪 Strong':tp>=40?'📖 Average':'⚠️ Weak';
+    return`<div class="topic-card">
+      <div class="topic-card-name">${name}</div>
+      <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${tp}%;background:${bc}" data-w="${tp}"></div></div>
+      <div class="topic-card-meta"><span>${data.correct}/${data.total} correct</span><span>${st}</span></div>
+    </div>`;
+  }).join('');
+
+  const letters=['A','B','C','D'];
+  const reviewCards=QUESTIONS.map((q,i)=>{
+    if(answers[i]===q.correct)return'';
+    const isSkipped=answers[i]===null;
+    const passageBlock=q.passageId&&PASSAGES[q.passageId]
+      ?`<div class="review-passage"><em>${PASSAGES[q.passageId].text.replace(/\n/g,'<br/>')}</em></div>`:'';
+    const userBlock=isSkipped
+      ?`<div class="review-ans user-skipped"><span class="review-ans-label">Your Ans:</span> Not attempted</div>`
+      :`<div class="review-ans user-wrong"><span class="review-ans-label">Your Ans:</span> (${letters[answers[i]]}) ${q.options[answers[i]]}</div>`;
+    const correctBlock=`<div class="review-ans correct-ans"><span class="review-ans-label">Correct:</span> (${letters[q.correct]}) ${q.options[q.correct]}</div>`;
+    const conceptNote=q.concept?`<div class="concept-note"><strong>💡 Concept Note:</strong> ${q.concept}</div>`:'';
+    return`<div class="review-card ${isSkipped?'skipped':''}">
+      <div class="review-q-header">
+        <span class="review-q-num">Q${i+1}</span>
+        <span class="q-topic-tag">${q.topic}</span>
+        <span class="q-type-tag ${q.type}">${q.type.toUpperCase()}</span>
+      </div>
+      ${passageBlock}
+      <div class="review-q-text">${q.text.replace(/\n/g,'<br/>')}</div>
+      <div class="review-answers">${userBlock}${correctBlock}</div>
+      <div class="review-explanation"><strong>📝 Explanation:</strong><br/>${q.explanation}</div>
+      ${conceptNote}
+    </div>`;
+  }).filter(Boolean).join('');
+
+  const incorrectCount=wrong+skipped;
+
+  document.getElementById('resultBody').innerHTML=`
+    <div class="score-hero">
+      <div class="score-circle-wrap">
+        <div class="score-circle">
+          <svg viewBox="0 0 160 160">
+            <circle class="score-circle-bg" cx="80" cy="80" r="${radius}"/>
+            <circle class="score-circle-fill" id="scoreFill" cx="80" cy="80" r="${radius}"
+              stroke="${circleColor}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
+          </svg>
+          <div class="score-circle-text">
+            <span class="score-pct" id="scorePctText">0%</span>
+            <span class="score-pct-label">Score</span>
+          </div>
+        </div>
+        <div class="performance-msg">${perf.msg}</div>
+        <div class="performance-sub">${perf.sub}</div>
+      </div>
+      <div class="score-stats-grid">
+        <div class="score-stat"><span class="val">${score}</span><span class="lbl">Total Score</span></div>
+        <div class="score-stat"><span class="val" style="color:var(--ink-light)">${maxScore}</span><span class="lbl">Max Score</span></div>
+        <div class="score-stat correct"><span class="val">${correct}</span><span class="lbl">Correct</span></div>
+        <div class="score-stat wrong"><span class="val">${wrong}</span><span class="lbl">Wrong</span></div>
+        <div class="score-stat skip"><span class="val">${skipped}</span><span class="lbl">Skipped</span></div>
+        <div class="score-stat"><span class="val" style="color:var(--teal)">${accuracy}%</span><span class="lbl">Accuracy</span></div>
+      </div>
+    </div>
+    <div class="extra-stats">
+      <div class="extra-stat-card"><div class="icon">⏱️</div><div class="val">${timeStr}</div><div class="lbl">Time Taken</div></div>
+      <div class="extra-stat-card"><div class="icon">🎯</div><div class="val">${accuracy}%</div><div class="lbl">Accuracy</div></div>
+      <div class="extra-stat-card"><div class="icon">📊</div><div class="val">${pctSafe}%</div><div class="lbl">Percentile Est.</div></div>
+    </div>
+    <div class="section-title">Section-Wise Performance</div>
+    <div class="topic-grid">${topicRows}</div>
+    ${incorrectCount>0?`
+    <div class="section-title">Review — Wrong &amp; Skipped Questions (${incorrectCount})</div>
+    <div class="review-section">${reviewCards}</div>
+    `:`<div style="background:#fff;border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:32px;">
+      <div style="font-size:48px;margin-bottom:8px;">🎉</div>
+      <div style="font-family:'Lora',serif;font-size:22px;font-weight:700;margin-bottom:6px;">Perfect Score!</div>
+      <div style="color:var(--ink-light);">Flawless English. You are CUET-ready!</div>
+    </div>`}
+    <div class="result-actions">
+      <button class="result-btn primary" onclick="restartQuiz()">🔄 Restart Quiz</button>
+      <button class="result-btn secondary" onclick="window.print()">🖨️ Print Report</button>
+    </div>`;
+
+  setTimeout(()=>{
+    document.getElementById('scoreFill').style.strokeDashoffset=offset;
+    animateNumber('scorePctText',0,pctSafe,1200,'%');
+  },200);
+  setTimeout(()=>{
+    document.querySelectorAll('.topic-bar-fill').forEach(el=>el.style.width='0%');
+    setTimeout(()=>{document.querySelectorAll('.topic-bar-fill').forEach(el=>el.style.width=(el.dataset.w||'0')+'%');},50);
+  },300);
+}
+
+function animateNumber(elId,from,to,duration,suffix=''){
+  const el=document.getElementById(elId);if(!el)return;
+  const start=performance.now();
+  function step(now){
+    const t=Math.min((now-start)/duration,1);
+    const ease=t<0.5?2*t*t:-1+(4-2*t)*t;
+    el.textContent=Math.round(from+(to-from)*ease)+suffix;
+    if(t<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* =========================================================
+   RESTART
+   ========================================================= */
+function restartQuiz(){
+  clearInterval(timerInterval);clearState();
+  answers=new Array(QUESTIONS.length).fill(null);
+  currentQ=0;timeLeft=TOTAL_TIME;quizStarted=false;
+  showScreen('landing');
+}
+
+window.addEventListener('DOMContentLoaded',()=>showScreen('landing'));
+</script>
+</body>
+</html>
+
